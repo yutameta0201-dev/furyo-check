@@ -16,7 +16,7 @@
 <div class="foot">マスタと登録データはこの端末のブラウザ内に保存されます。</div>
 </main>
 <script>
-const REASONS=['破損','汚れ','賞味期限','溶け','シーリング不良','ラベル不良','品質不良','その他'];
+const REASONS=['商品破損','容器破損','真空漏れ','汚れ','賞味期限','溶け','シーリング不良','ラベル不良','品質不良','その他'];
 let master=[],records=[],current=null,stream=null,detector=null,scanBusy=false;
 const $=id=>document.getElementById(id);
 function parseCSV(text){text=text.replace(/^\uFEFF/,'');let rows=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if(c===','&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v!==''))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(v=>v!==''))rows.push(row);return rows}
